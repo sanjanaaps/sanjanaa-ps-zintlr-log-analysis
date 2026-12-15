@@ -38,9 +38,11 @@ The supplied file produces **9,510 valid unique requests** from **9,828 non-empt
 25 malformed, 41 invalid-pair rows, and 252 valid duplicate rows are removed. The overall
 hit rate is **85.06%**. The report includes all 14 daily rates and the top five pairs.
 
-The test suite covers the output contract and the difficult cases. The pipeline was
-also run against the full input, its outputs reconciled, and a repeated execution
-checked for identical results. Tests do not require access to another task or package.
+All 18 tests passed. The full-input output was independently checked for row accounting,
+unique IDs, UTC timestamps, daily rates and percentiles using Python statistics. A separate
+export of the committed source also passed all 18 tests and reproduced all four output
+files byte-for-byte. This is a committed-source export check, not a GitHub clone test.
+Tests do not require access to another task or package.
 
 ## Data decisions and assumptions
 
