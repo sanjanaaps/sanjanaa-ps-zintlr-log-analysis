@@ -212,7 +212,8 @@ def read_clean(path):
                 continue
             quality["total_lines"] += 1
             try:
-                decoded = line.decode("utf-8-sig")
+                # Physical newline conventions must not change JSON error offsets.
+                decoded = line.decode("utf-8-sig").rstrip("\r\n")
                 def reject_constant(value):
                     raise ValueError(f"Nonstandard JSON constant {value}")
                 row = json.loads(decoded, parse_constant=reject_constant)

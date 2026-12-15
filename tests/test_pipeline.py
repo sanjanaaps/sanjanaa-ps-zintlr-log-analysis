@@ -174,6 +174,15 @@ class FileTests(unittest.TestCase):
             self.assertEqual(summary["hit_rate_overall"], 0.0)
             self.assertIsNone(summary["latency_ms"]["hit"]["p50"])
 
+    def test_line_endings_do_not_change_diagnostics(self):
+        lines = [json.dumps(record()).encode(), b'{"request_id":', b'not json']
+        with TemporaryDirectory() as folder:
+            lf = Path(folder) / "lf.jsonl"
+            crlf = Path(folder) / "crlf.jsonl"
+            lf.write_bytes(b"\n".join(lines) + b"\n")
+            crlf.write_bytes(b"\r\n".join(lines) + b"\r\n")
+            self.assertEqual(read_clean(lf), read_clean(crlf))
+
 
 if __name__ == "__main__":
     unittest.main()
