@@ -1,7 +1,7 @@
 # AI assistance
 
-OpenAI Codex was used to inspect the supplied data, implement the cleaning and
-analysis functions, write tests, run the pipeline and draft the report and runbook.
+OpenAI Codex was used to implement the cleaning and
+analysis functions, write tests, draft the report and runbook.
 The report's counts and incident evidence come from executing code on the supplied
 JSONL file, not from invented examples.
 
